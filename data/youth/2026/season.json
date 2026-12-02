@@ -32,7 +32,7 @@
         "season": 8
     },
     "MV041": {
-        "events": [3, null, 6, 5],
+        "events": [3, 28, 6, 5],
         "season": 9
     },
     "BW007": {
@@ -40,7 +40,7 @@
         "season": 10
     },
     "HA005": {
-        "events": [4, 12, 3, null],
+        "events": [4, 12, 3, 27],
         "season": 11
     },
     "SH002": {
@@ -52,7 +52,7 @@
         "season": 13
     },
     "BW001": {
-        "events": [null, 8, 15, 3],
+        "events": [28, 8, 15, 3],
         "season": 14
     },
     "B046": {
@@ -76,11 +76,11 @@
         "season": 19
     },
     "NW039": {
-        "events": [7, 21, null, 23],
+        "events": [7, 21, 28, 23],
         "season": 20
     },
     "R003": {
-        "events": [19, 17, 18, null],
+        "events": [19, 17, 18, 27],
         "season": 21
     },
     "N043": {
@@ -104,7 +104,7 @@
         "season": 27
     },
     "B048": {
-        "events": [14, null, null, null],
+        "events": [14, 28, 28, 27],
         "season": 29
     },
     "NW077": {

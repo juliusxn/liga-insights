@@ -52,7 +52,7 @@
         "season": 14
     },
     "H014": {
-        "events": [14, 16, null, 11],
+        "events": [14, 16, 19, 11],
         "season": 15
     },
     "N068": {
@@ -60,7 +60,7 @@
         "season": 16
     },
     "SH036": {
-        "events": [null, null, 8, null],
+        "events": [19, 20, 8, 19],
         "season": 17
     },
     "NW045": {
@@ -68,15 +68,15 @@
         "season": 18
     },
     "HA005": {
-        "events": [null, 17, 17, null],
+        "events": [19, 17, 17, 19],
         "season": 20
     },
     "NW020": {
-        "events": [null, null, null, 16],
+        "events": [19, 20, 19, 16],
         "season": 21
     },
     "NW039": {
-        "events": [17, null, null, null],
+        "events": [17, 20, 19, 19],
         "season": 22
     }
 }

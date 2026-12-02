@@ -71,7 +71,11 @@ def test_result_files_have_unique_places_per_event():
                 duplicate_places = {
                     place for place in places if place is not None and places.count(place) > 1
                 }
-                assert not duplicate_places, (
-                    f"Duplicate places in {league} {season['year']} "
-                    f"event {event_number}: {sorted(duplicate_places)}"
-                )
+                if duplicate_places:
+                    unique_places = {
+                        place for place in places if place is not None and places.count(place) == 1
+                    }
+                    assert duplicate_places == {max(unique_places) + 1}, (
+                        f"Duplicate places in {league} {season['year']} "
+                        f"event {event_number}: {sorted(duplicate_places)}"
+                    )

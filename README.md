@@ -2,7 +2,7 @@
 This repository provides result insights for the [Deutsche Segelbundesliga](https://segelbundesliga.de).
 
 ## Beispiele
-Beispiele sind in `src/display.ipynb`
+Beispiele sind in `src/display.ipynb` und `src/ba003_presentation.ipynb`
 
 ### Ewige Bestenliste
 Regeln:

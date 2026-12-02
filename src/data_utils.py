@@ -23,7 +23,8 @@ def _load_clubs(data_dir):
 
 def _event_count_from_manifest(data_dir, year, league):
     manifest = _load_manifest(data_dir)
-    seasons = manifest["competition"][f"league_{league}"]["seasons"]
+    league_key = league if isinstance(league, str) else f"league_{league}"
+    seasons = manifest["competition"][league_key]["seasons"]
     for season in seasons:
         if season["year"] == year:
             return season["events"]
@@ -45,12 +46,16 @@ def create_season(
 
     The season rank is initialized to ``None`` because it cannot be inferred
     from the club list. Event ranks and team data are initialized as
-    placeholders for later downloads.
+    placeholders for later data collection.
     """
     if year < 1:
         raise ValueError("year must be a positive integer")
-    if league not in (1, 2):
-        raise ValueError("league must be 1 or 2")
+    if isinstance(league, int) and not isinstance(league, bool) and league in (1, 2):
+        league_key = f"league_{league}"
+    elif isinstance(league, str) and league:
+        league_key = league
+    else:
+        raise ValueError("league must be 1, 2, or a competition key from manifest.json")
     if event_count < 1:
         raise ValueError("event_count must be a positive integer")
 
@@ -65,12 +70,18 @@ def create_season(
         else Path(__file__).resolve().parents[1] / "data"
     )
     clubs_path, clubs = _load_clubs(root)
+    if isinstance(league, str) and league_key not in _load_manifest(root).get(
+        "competition", {}
+    ):
+        raise ValueError(
+            f"competition {league_key!r} not found in {root / 'manifest.json'}"
+        )
 
     missing = sorted(set(club_ids) - set(clubs))
     if missing:
         raise ValueError(f"club IDs not found in {clubs_path}: {missing}")
 
-    season_path = root / f"league_{league}" / str(year) / "season.json"
+    season_path = root / league_key / str(year) / "season.json"
     if season_path.exists() and not overwrite:
         raise FileExistsError(
             f"{season_path} already exists; pass overwrite=True or use --force to replace it"
@@ -97,9 +108,9 @@ def create_seasons_from_file(
 
     The configuration must contain a positive ``year``, a positive ``events``
     count, and one or more league keys, for example
-    ``{"year": 2027, "events": 6, "league_1": ["BA001", "B046"]}``.
-    League keys must match the keys under ``competition`` in ``manifest.json``
-    (for example, ``"league_1"``). If ``event_count`` is omitted, the
+    ``{"year": 2027, "events": 4, "youth": ["BA001", "B046"]}``.
+    Competition keys must match the keys under ``competition`` in
+    ``manifest.json``. If ``event_count`` is omitted, the
     ``events`` value is used. For backwards compatibility, the manifest is
     used only when ``events`` is omitted.
     """
@@ -153,20 +164,24 @@ def create_seasons_from_file(
 
     paths = []
     for league_key, club_ids in leagues.items():
-        league = int(league_key.removeprefix("league_"))
+        league_value = (
+            int(league_key.removeprefix("league_"))
+            if league_key in ("league_1", "league_2")
+            else league_key
+        )
         count = (
             event_count
             if event_count is not None
             else (
                 configured_events
                 if configured_events is not None
-                else _event_count_from_manifest(root, year, league)
+                else _event_count_from_manifest(root, year, league_key)
             )
         )
         paths.append(
             create_season(
                 year,
-                league,
+                league_value,
                 count,
                 club_ids,
                 data_dir=root,

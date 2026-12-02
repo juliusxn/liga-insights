@@ -9,6 +9,19 @@ Regeln:
 - `2. Liga` wird "angehängt". Sieger `2. Liga` bekommt `19` Punkte, usw. bis `36` Punkte
 - Keine Teilnahme gibt `36+1` Punkte. Aussnahme 2014: `18+1` Punkte, da keine `2. Liga`
 
+Die Jugend-Liga wird als eigene Competition `youth` geführt und nicht in die
+gemeinsame Bestenliste der beiden Bundesligen eingerechnet. Für eine separate
+Jugend-Auswertung kann `compute_ranking(DATA_DIR, manifest, league="youth")`
+verwendet werden. Saison- und Event-Rankings aus der SAP-Quelle bleiben dabei
+separat. Die erfassten Saisons sind 2018–2026.
+
+Für die Jahre 2020 bis 2024 ist jeweils nur das Ergebnis des letzten Acts als
+Saison-Endstand gespeichert; frühere Act-Ergebnisse werden nicht übernommen.
+Für Einträge, die keine regulären Clubs sind oder keine Club-ID im Registry
+Format haben, werden eindeutige interne IDs verwendet:
+`MY001` (Team Bodensee), `MY002` (KNZ&RV Delft Challenge) und `MY003` (WSV
+Giesbeek).
+
 ### Entries herunterladen
 
 Einträge von Manage2Sail können mit `src/download.py` in die jeweilige
@@ -44,9 +57,9 @@ Die Konfiguration enthält das Jahr sowie eine Liste von Club-IDs pro Liga:
 }
 ```
 
-Die Schlüssel `league_1` und `league_2` müssen exakt den Schlüsseln unter
-`competition` in `data/manifest.json` entsprechen. Die Club-IDs werden gegen
-`data/clubs.json` geprüft. Die Anzahl der Events wird
+Die Liga-Schlüssel müssen exakt den Schlüsseln unter `competition` in
+`data/manifest.json` entsprechen, zum Beispiel `league_1` oder `youth`. Die
+Club-IDs werden gegen `data/clubs.json` geprüft. Die Anzahl der Events wird
 aus dem `events`-Eintrag gelesen und kann mit `--events 6` überschrieben werden.
 Falls `events` fehlt, wird die Anzahl weiterhin aus `data/manifest.json`
 gelesen. Die Dateien werden mit Platzhalter-Events angelegt. Vorhandene

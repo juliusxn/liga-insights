@@ -1,0 +1,102 @@
+{
+    "SH001": {
+        "events": [2, 4, 6, 2],
+        "season": 1
+    },
+    "BW001": {
+        "events": [4, 2, 7, 5],
+        "season": 2
+    },
+    "BA001": {
+        "events": [1, 5, 10, 1],
+        "season": 3
+    },
+    "BA003": {
+        "events": [3, 9, 3, 8],
+        "season": 5
+    },
+    "HA033": {
+        "events": [6, 3, 15, 4],
+        "season": 6
+    },
+    "SH038": {
+        "events": [8, 8, 1, 15],
+        "season": 7
+    },
+    "SH002": {
+        "events": [16, 6, 4, 6],
+        "season": 8
+    },
+    "B046": {
+        "events": [7, 14, 2, 13],
+        "season": 9
+    },
+    "B048": {
+        "events": [18, 10, 8, 7],
+        "season": 10
+    },
+    "NW002": {
+        "events": [24, 1, 5, 16],
+        "season": 11
+    },
+    "NW040": {
+        "events": [9, null, 9, 9],
+        "season": 12
+    },
+    "B044": {
+        "events": [11, 17, 13, 10],
+        "season": 13
+    },
+    "B120": {
+        "events": [10, 11, 17, 23],
+        "season": 14
+    },
+    "NW137": {
+        "events": [13, null, 14, 12],
+        "season": 15
+    },
+    "BW002": {
+        "events": [15, 16, 12, 21],
+        "season": 16
+    },
+    "N062": {
+        "events": [12, 12, 24, 17],
+        "season": 17
+    },
+    "BW007": {
+        "events": [19, 13, 23, 14],
+        "season": 18
+    },
+    "N068": {
+        "events": [17, 19, 16, 19],
+        "season": 19
+    },
+    "NW045": {
+        "events": [14, null, 20, 22],
+        "season": 20
+    },
+    "NW039": {
+        "events": [null, 15, 19, 20],
+        "season": 21
+    },
+    "H014": {
+        "events": [21, 20, 27, 18],
+        "season": 24
+    },
+    "SH036": {
+        "events": [22, null, 18, null],
+        "season": 25
+    },
+    "HA004": {
+        "events": [null, null, 22, 25],
+        "season": 26
+    },
+    "NW020": {
+        "events": [23, 21, 26, 26],
+        "season": 27
+    },
+    "NW083": {
+        "events": [null, null, 25, null],
+        "season": 28
+    }
+}

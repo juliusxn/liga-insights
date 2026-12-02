@@ -49,21 +49,36 @@ def _event_ranks(result):
     return events
 
 
-def compute_ranking(data_dir, manifest):
+def compute_ranking(data_dir, manifest, league=None):
+    """Return all-time ranks for the Bundesliga or one selected competition.
+
+    With no ``league``, league 1 and league 2 are combined using the existing
+    Bundesliga ranking rules. A separate competition such as ``youth`` can be
+    ranked independently by passing its manifest key.
+    """
     clubs = load_clubs(data_dir / manifest["clubs"])
     season_ranks = {}
-    for league, competition in manifest["competition"].items():
-        rank_offset = 18 if league == "league_2" else 0
+    participating_clubs = set()
+    leagues = [league] if league is not None else ["league_1", "league_2"]
+    for league_key in leagues:
+        competition = manifest["competition"][league_key]
+        rank_offset = 18 if league_key == "league_2" else 0
         for season in competition["seasons"]:
             with (data_dir / season["ranking_file"]).open() as f:
                 ranking = json.load(f)
+            participating_clubs.update(ranking)
             season_ranks.setdefault(season["year"], {}).update(
                 {club_id: result["season"] + rank_offset for club_id, result in ranking.items()}
             )
 
     rank_df = pd.DataFrame.from_dict(season_ranks, orient="index").sort_index()
     rank_df.index.name = "Season"
-    rank_df = rank_df.reindex(columns=clubs.keys(), fill_value=np.nan).T
+    club_ids = (
+        clubs.keys()
+        if league is None
+        else [club_id for club_id in clubs if club_id in participating_clubs]
+    )
+    rank_df = rank_df.reindex(columns=club_ids, fill_value=np.nan).T
     rank_df.index.name = "Club ID"
     return rank_df
 
@@ -102,8 +117,8 @@ def compute_average_points_by_season_rank(data_dir, manifest):
                     {
                         "year": season["year"],
                         "season_rank": result["season"],
-                        "points": event_results.mean(),
-                        "event_std": event_results.std(ddof=0),
+                        "points": np.nanmean(event_results),
+                        "event_std": np.nanstd(event_results, ddof=0),
                     }
                 )
 
@@ -117,11 +132,15 @@ def compute_average_points_by_season_rank(data_dir, manifest):
 
 
 def plot_average_points_by_season_rank(data_dir, manifest):
-    """Plot points needed for each final rank over time in both leagues."""
+    """Plot points needed for each final rank over time in each competition."""
     averages = compute_average_points_by_season_rank(data_dir, manifest)
-    fig, axes = plt.subplots(2, 1, figsize=(10, 14), sharex=True)
+    leagues = list(manifest["competition"])
+    fig, axes = plt.subplots(
+        len(leagues), 1, figsize=(10, 7 * len(leagues)), sharex=True, squeeze=False
+    )
+    axes = axes[:, 0]
 
-    for ax, league in zip(axes, ("league_1", "league_2")):
+    for ax, league in zip(axes, leagues):
         league_averages = averages[league]
         points = league_averages["average_points"].unstack("season_rank")
         event_std = league_averages["std_event_results"].unstack("season_rank")
@@ -152,7 +171,8 @@ def plot_average_points_by_season_rank(data_dir, manifest):
         ax.set_title(manifest["competition"][league]["name"])
         ax.set_xticks(points.index)
         ax.set_ylabel("Average points")
-        ax.set_yticks(np.arange(1, 19, 1))
+        max_place = int(np.ceil(points.max().max()))
+        ax.set_yticks(np.arange(1, max_place + 1, 1))
         ax.invert_yaxis()
         ax.grid(axis="both", alpha=0.3)
         ax.legend(bbox_to_anchor=(1.02, 0.5), loc="center left")
@@ -164,9 +184,19 @@ def plot_average_points_by_season_rank(data_dir, manifest):
 
 def plot_worst_event_place_by_final_rank(data_dir, manifest, clubs, year):
     """Plot each club's worst event place, ordered by its final rank."""
-    fig, axes = plt.subplots(2, 1, figsize=(14, 12), sharey=True)
+    leagues = [
+        league
+        for league, competition in manifest["competition"].items()
+        if any(season["year"] == year for season in competition["seasons"])
+    ]
+    if not leagues:
+        raise ValueError(f"no season found in the manifest for {year}")
+    fig, axes = plt.subplots(
+        len(leagues), 1, figsize=(14, 6 * len(leagues)), sharey=True, squeeze=False
+    )
+    axes = axes[:, 0]
 
-    for ax, league in zip(axes, ("league_1", "league_2")):
+    for ax, league in zip(axes, leagues):
         seasons = manifest["competition"][league]["seasons"]
         try:
             season = next(season for season in seasons if season["year"] == year)
@@ -178,7 +208,9 @@ def plot_worst_event_place_by_final_rank(data_dir, manifest, clubs, year):
 
         results = []
         for club_id, result in ranking.items():
-            event_ranks = pd.to_numeric(_event_ranks(result), errors="coerce")
+            event_ranks = pd.Series(
+                pd.to_numeric(_event_ranks(result), errors="coerce")
+            )
             worst_event_place = event_ranks.max()
             final_rank = pd.to_numeric(result["season"], errors="coerce")
             if pd.notna(final_rank) and pd.notna(worst_event_place):
@@ -314,13 +346,19 @@ def plot_alltime_average_ranking(rank_df, clubs, years=None):
 
 
 def plot_season(data_dir, manifest, clubs, year):
-    fig, axes = plt.subplots(2, 1, figsize=(14, 16), sharex=True)
+    leagues = [
+        league
+        for league, competition in manifest["competition"].items()
+        if any(season["year"] == year for season in competition["seasons"])
+    ]
+    if not leagues:
+        raise ValueError(f"no season found in the manifest for {year}")
+    fig, axes = plt.subplots(
+        len(leagues), 1, figsize=(14, 8 * len(leagues)), sharex=True, squeeze=False
+    )
+    axes = axes[:, 0]
 
-    for ax, league, title in zip(
-        axes,
-        ("league_1", "league_2"),
-        ("League 1", "League 2"),
-    ):
+    for ax, league in zip(axes, leagues):
         active_season = next(
             active_season
             for active_season in manifest["competition"][league]["seasons"]

@@ -241,7 +241,7 @@
   },
   "BA052": {
     "short": "YCN",
-    "long": "Yacht-Club Noris e. V.",
+    "long": "Yacht-Club Nürnberg e. V.",
     "color": "#5826AD"
   },
   "BW004": {
@@ -353,5 +353,60 @@
     "short": "CYCM",
     "long": "Cospudener Yacht Club Markkleeberg",
     "color": "#52E048"
+  },
+  "N039": {
+    "short": "ZSK",
+    "long": "Zwischenahner Segelklub von 1893 e. V.",
+    "color": "#808080"
+  },
+  "SH178": {
+    "short": "SSVL",
+    "long": "Schulsportverein Louisenlund e.V.",
+    "color": "#808080"
+  },
+  "NW077": {
+    "short": "YCL",
+    "long": "Yacht-Club Lister am Biggesee e.V.",
+    "color": "#808080"
+  },
+  "N062": {
+    "short": "SVH",
+    "long": "Seglervereinigung Hüde e.V.",
+    "color": "#808080"
+  },
+  "H014": {
+    "short": "WSVL",
+    "long": "Wassersportverein Langen",
+    "color": "#808080"
+  },
+  "BG014": {
+    "short": "SVEW",
+    "long": "Seglervereinigung Einheit Werder 1952 e.V.",
+    "color": "#808080"
+  },
+  "SC034": {
+    "short": "RCZ",
+    "long": "Regattaclub Zwenkau e.V.",
+    "color": "#808080"
+  },
+  "BA152": {
+    "short": "WSGR",
+    "long": "Wassersportgemeinschaft Rangau e.V.",
+    "color": "#808080"
+  },
+  "MY001": {
+    "short": "T. Bod.",
+    "long": "Team Bodensee",
+    "color": "#808080"
+  },
+  "MY002": {
+    "short": "KNZ&RV",
+    "long": "KNZ&RV Delft Challenge",
+    "color": "#808080"
+  },
+  "MY003": {
+    "short": "WSVG",
+    "long": "WSV Giesbeek",
+    "color": "#808080"
   }
 }

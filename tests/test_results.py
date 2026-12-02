@@ -65,8 +65,30 @@ def test_result_files_have_unique_places_per_event():
                 )
             )
             for event_number, places in enumerate(event_places, start=1):
-                duplicate_places = {place for place in places if places.count(place) > 1}
+                duplicate_places = {
+                    place for place in places if place is not None and places.count(place) > 1
+                }
                 assert not duplicate_places, (
                     f"Duplicate places in {league} {season['year']} "
                     f"event {event_number}: {sorted(duplicate_places)}"
                 )
+
+
+def test_youth_final_act_years_store_only_final_act_results():
+    with MANIFEST_FILE.open(encoding="utf-8") as file:
+        manifest = json.load(file)
+
+    youth_seasons = {
+        season["year"]: season
+        for season in manifest["competition"]["youth"]["seasons"]
+    }
+    for year in range(2020, 2025):
+        season = youth_seasons[year]
+        assert season["events"] == 1
+        with (DATA_DIR / season["ranking_file"]).open(encoding="utf-8") as file:
+            results = json.load(file)
+
+        assert all(
+            result["events"] == [result["season"]]
+            for result in results.values()
+        ), f"Youth {year} should contain only the final-act season result"

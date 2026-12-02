@@ -1,0 +1,98 @@
+{
+    "BA025": {
+        "events": [1],
+        "season": 1
+    },
+    "BA001": {
+        "events": [2],
+        "season": 2
+    },
+    "B120": {
+        "events": [3],
+        "season": 3
+    },
+    "BA018": {
+        "events": [4],
+        "season": 4
+    },
+    "B044": {
+        "events": [5],
+        "season": 5
+    },
+    "BW007": {
+        "events": [6],
+        "season": 6
+    },
+    "NW039": {
+        "events": [7],
+        "season": 7
+    },
+    "SH036": {
+        "events": [8],
+        "season": 8
+    },
+    "MV041": {
+        "events": [9],
+        "season": 9
+    },
+    "SH002": {
+        "events": [10],
+        "season": 10
+    },
+    "BA003": {
+        "events": [11],
+        "season": 11
+    },
+    "NW155": {
+        "events": [12],
+        "season": 12
+    },
+    "BW001": {
+        "events": [13],
+        "season": 13
+    },
+    "NW002": {
+        "events": [14],
+        "season": 14
+    },
+    "SH038": {
+        "events": [15],
+        "season": 15
+    },
+    "MY001": {
+        "events": [16],
+        "season": 16
+    },
+    "BW002": {
+        "events": [18],
+        "season": 18
+    },
+    "B046": {
+        "events": [20],
+        "season": 20
+    },
+    "NW087": {
+        "events": [21],
+        "season": 21
+    },
+    "SH001": {
+        "events": [22],
+        "season": 22
+    },
+    "NW045": {
+        "events": [23],
+        "season": 23
+    },
+    "HA004": {
+        "events": [25],
+        "season": 25
+    },
+    "B048": {
+        "events": [26],
+        "season": 26
+    },
+    "NW040": {
+        "events": [27],
+        "season": 27
+    }
+}

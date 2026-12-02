@@ -145,6 +145,56 @@
                     "ranking_file": "./league_2/2014/season.json"
                 }
             ]
+        },
+        "youth": {
+            "name": "Deutsche Junioren Segel-Liga",
+            "seasons": [
+                {
+                    "year": 2026,
+                    "events": 4,
+                    "ranking_file": "./youth/2026/season.json"
+                },
+                {
+                    "year": 2025,
+                    "events": 4,
+                    "ranking_file": "./youth/2025/season.json"
+                },
+                {
+                    "year": 2024,
+                    "events": 1,
+                    "ranking_file": "./youth/2024/season.json"
+                },
+                {
+                    "year": 2023,
+                    "events": 1,
+                    "ranking_file": "./youth/2023/season.json"
+                },
+                {
+                    "year": 2022,
+                    "events": 1,
+                    "ranking_file": "./youth/2022/season.json"
+                },
+                {
+                    "year": 2021,
+                    "events": 1,
+                    "ranking_file": "./youth/2021/season.json"
+                },
+                {
+                    "year": 2020,
+                    "events": 1,
+                    "ranking_file": "./youth/2020/season.json"
+                },
+                {
+                    "year": 2019,
+                    "events": 4,
+                    "ranking_file": "./youth/2019/season.json"
+                },
+                {
+                    "year": 2018,
+                    "events": 4,
+                    "ranking_file": "./youth/2018/season.json"
+                }
+            ]
         }
     }
 }

@@ -41,6 +41,14 @@ def load_clubs(file_path):
     return clubs
 
 
+def _event_ranks(result):
+    """Return event ranks from legacy or team-enriched season data."""
+    events = result["events"]
+    if events and isinstance(events[0], dict):
+        return [event["rank"] for event in events]
+    return events
+
+
 def compute_ranking(data_dir, manifest):
     clubs = load_clubs(data_dir / manifest["clubs"])
     season_ranks = {}
@@ -89,7 +97,7 @@ def compute_average_points_by_season_rank(data_dir, manifest):
                 ranking = json.load(file)
 
             for result in ranking.values():
-                event_results = np.asarray(result["events"], dtype=float)
+                event_results = np.asarray(_event_ranks(result), dtype=float)
                 records.append(
                     {
                         "year": season["year"],
@@ -150,6 +158,48 @@ def plot_average_points_by_season_rank(data_dir, manifest):
         ax.legend(bbox_to_anchor=(1.02, 0.5), loc="center left")
     axes[-1].set_xlabel("Year")
     fig.suptitle("Points required for each season rank over time")
+    fig.tight_layout()
+    return fig, axes
+
+
+def plot_worst_event_place_by_final_rank(data_dir, manifest, clubs, year):
+    """Plot each club's worst event place, ordered by its final rank."""
+    fig, axes = plt.subplots(2, 1, figsize=(14, 12), sharey=True)
+
+    for ax, league in zip(axes, ("league_1", "league_2")):
+        seasons = manifest["competition"][league]["seasons"]
+        try:
+            season = next(season for season in seasons if season["year"] == year)
+        except StopIteration as error:
+            raise ValueError(f"no season found for {league} in {year}") from error
+
+        with (data_dir / season["ranking_file"]).open(encoding="utf-8") as file:
+            ranking = json.load(file)
+
+        results = []
+        for club_id, result in ranking.items():
+            event_ranks = pd.to_numeric(_event_ranks(result), errors="coerce")
+            worst_event_place = event_ranks.max()
+            final_rank = pd.to_numeric(result["season"], errors="coerce")
+            if pd.notna(final_rank) and pd.notna(worst_event_place):
+                results.append((final_rank, club_id, worst_event_place))
+
+        results.sort(key=lambda result: (result[0], result[1]))
+        club_labels = [clubs[club_id]["short"] for _, club_id, _ in results]
+        worst_places = [worst_place for _, _, worst_place in results]
+        colors = [clubs[club_id]["color"] for _, club_id, _ in results]
+
+        ax.bar(club_labels, worst_places, color=colors)
+        ax.set_title(manifest["competition"][league]["name"] + f" {year}")
+        ax.set_ylabel("Worst event place")
+        ax.set_ylim(0.5, max(len(ranking), 1) + 0.5)
+        ax.set_yticks(np.arange(1, max(len(ranking), 1) + 1))
+        ax.invert_yaxis()
+        ax.grid(axis="y", alpha=0.3)
+        ax.tick_params(axis="x", rotation=45)
+
+    axes[-1].set_xlabel("Club")
+    fig.suptitle(f"Worst event place by final rank in {year}")
     fig.tight_layout()
     return fig, axes
 
@@ -279,7 +329,9 @@ def plot_season(data_dir, manifest, clubs, year):
         with (data_dir / active_season["ranking_file"]).open() as f:
             ranking = json.load(f)
 
-        event_ranks = pd.DataFrame.from_dict(ranking, orient="index").loc[:, "events"].apply(pd.Series)
+        event_ranks = pd.DataFrame(
+            {club_id: _event_ranks(result) for club_id, result in ranking.items()}
+        ).T
         event_ranks.columns = np.arange(1, len(event_ranks.columns) + 1)
         running_average_ranks = event_ranks.T.expanding(min_periods=1).mean().T
         average_ax = ax.twinx()
